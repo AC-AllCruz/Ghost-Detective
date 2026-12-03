@@ -26,8 +26,7 @@ public class EvidenceManager : MonoBehaviour
             Debug.Log(
                 "Correct : " + evidence.evidenceData.evidenceName);
 
-            Debug.Log(
-                "Code Fragment : " + evidence.evidenceData.codeFragment);
+            UIMamager.Instance.ShowDialogue(evidence.evidenceData.correctDialog, 5f);
         }
         else
         {
@@ -35,6 +34,9 @@ public class EvidenceManager : MonoBehaviour
 
             // TODO
             // GhostManager.instance.StartHunt();
+            UIMamager.Instance.ShowDialogue(evidence.evidenceData.wrongDialog, 5f);
         }
+        InvatoryManager.instance.RemoveEvidence(evidence);
+        InventoryUIManager.Instance.RefreshInventory();
     }
 }

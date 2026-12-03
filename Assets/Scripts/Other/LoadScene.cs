@@ -6,7 +6,7 @@ public class LoadScene : MonoBehaviour
 {
     [SerializeField] private string sceneName;
 
-
+    #region Load OnStand
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -20,4 +20,6 @@ public class LoadScene : MonoBehaviour
         yield return new WaitForSeconds(2f);
         SceneManager.LoadScene(sceneName);
     }
+    #endregion
+    
 }

@@ -7,7 +7,7 @@ public class EnvidaceInteract : Interact_Base
     public override void Interact()
     {
         InvatoryManager.instance.AddEnvidednces(evidenceData);
-
+        UIMamager.Instance.ShowInteractText(false);
         Destroy(gameObject);
     }
 }

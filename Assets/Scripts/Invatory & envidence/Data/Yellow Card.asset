@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac6e0b4032d354f4a8cf8504e553a9e0, type: 3}
+  m_Name: Yellow Card
+  m_EditorClassIdentifier: Assembly-CSharp::EvidenceDataSO
+  evidenceName: Yellow Card
+  description: "Access card for the facility's gate system.\rMost of the printed
+    code is faded, \nbut the number 4 remains clearly visible."
+  previewImage: {fileID: 21300000, guid: dae2b16df388c2647801ea7334b766b7, type: 3}
+  isReal: 1
+  codeFragment: 0
+  correctDialog: 'This card is genuine.
+
+    The number 4 in the access code may
+    be important.'
+  wrongDialog: 'I may have misjudged this.
+
+    Still, the number 4 stands out.'

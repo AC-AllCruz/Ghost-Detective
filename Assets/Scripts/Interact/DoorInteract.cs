@@ -33,6 +33,7 @@ public class DoorInteract : Interact_Base
             StartCoroutine(RotateDoor(openRotation));
         }
         isOpen = !isOpen;
+        UIMamager.Instance.ShowInteractText(false);
     }
 
     IEnumerator RotateDoor(Quaternion targetRotation)

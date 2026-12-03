@@ -31,6 +31,7 @@ public class Elevator_Door : MonoBehaviour
     {
         if (!isMoving)
         {
+            StopAllCoroutines();
             StartCoroutine(MoveDoor(leftDoorOpenPosition, rightDoorOpenPosition));
         }
     }
@@ -39,6 +40,7 @@ public class Elevator_Door : MonoBehaviour
     {
         if (!isMoving)
         {
+            StopAllCoroutines();
             StartCoroutine(MoveDoor(leftDoorClosedPosition, rightDoorClosedPosition));
         }
     }

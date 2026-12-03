@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac6e0b4032d354f4a8cf8504e553a9e0, type: 3}
+  m_Name: RedFloppy
+  m_EditorClassIdentifier: Assembly-CSharp::EvidenceDataSO
+  evidenceName: Red Floppy
+  description: 'Backup disk containing employee records for all 2,000 company employees.
+
+    A
+    label marked "31XX" is attached to the case.'
+  previewImage: {fileID: 21300000, guid: 2c2a4ae8c8f95f246acf319ca4c4df3c, type: 3}
+  isReal: 0
+  codeFragment: 0
+  correctDialog: 'This disk is fake.
+
+    The employee count doesn''t match the
+    size of this facility.'
+  wrongDialog: 'I may have misjudged this.
+
+    Still, the employee count seems
+    unusual.'

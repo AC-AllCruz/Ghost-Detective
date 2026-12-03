@@ -6,6 +6,8 @@ public enum GameState
     Playing,
     Inventory,
     Pause,
+    Keypad,
+    Win,
     GameOver
 }
 
@@ -50,6 +52,7 @@ public class GameManager : MonoBehaviour
                 case GameState.Inventory:
                     ChangeState(GameState.Playing);
                     break;
+
             }
         }
     }
@@ -72,14 +75,23 @@ public class GameManager : MonoBehaviour
                 UIMamager.Instance.OpenOption(true);
                 break;
 
+            case GameState.Inventory:
+                Time.timeScale = 0f;
+                if (InventoryUIManager.Instance != null) InventoryUIManager.Instance.ShowInventory(true);
+                break;
+
+            case GameState.Keypad:
+                Time.timeScale = 0f;
+                break;
+
             case GameState.GameOver:
                 Time.timeScale = 0f;
                 UIMamager.Instance.ShowGameover(true);
                 break;
-
-            case GameState.Inventory:
+            
+             case GameState.Win:
                 Time.timeScale = 0f;
-                if (InventoryUIManager.Instance != null) InventoryUIManager.Instance.ShowInventory(true);
+                UIMamager.Instance.ShowWinUI(true);
                 break;
         }
     }

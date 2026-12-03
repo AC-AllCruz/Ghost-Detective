@@ -20,4 +20,12 @@ public class LoadSceneManager : MonoBehaviour
     {
         SceneManager.LoadScene(SceneName);
     }
+    #region RestartGame
+
+    public void RestartGame(string sceneName)
+    {
+        GameManager.instance.ChangeState(GameState.Playing);
+        SceneManager.LoadScene(sceneName);
+    }
+    #endregion
 }

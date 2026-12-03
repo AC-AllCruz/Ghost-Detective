@@ -8,8 +8,6 @@ public class InventoryUIManager : MonoBehaviour
     [SerializeField] private Transform slotParent;
     [SerializeField] private InventorySlot slotPrefab;
 
-    private bool isInventoryOpen = false;
-
     private void Awake()
     {
         Instance = this;
@@ -18,6 +16,12 @@ public class InventoryUIManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Tab))
         {
+            OpenInvatory();
+        }
+    }
+
+    public void OpenInvatory()
+    {
             if (GameManager.instance.CurrentState == GameState.Playing)
             {
                 GameManager.instance.ChangeState(GameState.Inventory);
@@ -26,9 +30,8 @@ public class InventoryUIManager : MonoBehaviour
             {
                 GameManager.instance.ChangeState(GameState.Playing);
             }
-        }
-    }
 
+    }
     public void RefreshInventory()
     {
         foreach (Transform child in slotParent)

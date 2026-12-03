@@ -25,4 +25,8 @@ public class InvatoryManager : MonoBehaviour
 
         evidences.Add(newEvidence);
     }
+    public void RemoveEvidence(InventoryEvidence evidence)
+    {
+        evidences.Remove(evidence);
+    }
 }

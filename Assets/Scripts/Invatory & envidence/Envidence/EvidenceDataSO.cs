@@ -11,4 +11,11 @@ public class EvidenceDataSO : ScriptableObject
 
     public bool isReal;
     public int codeFragment;
+
+    [Header("Dialog")]
+    [TextArea]
+    public string correctDialog;
+    [TextArea]
+    public string wrongDialog;
+
 }

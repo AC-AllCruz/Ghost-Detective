@@ -19,9 +19,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float RunLensField;
     [SerializeField] private float UVLightLensField;
 
-
-
-
+    [Header("Animation")]
+    [SerializeField] private Animator animator;
     private Rigidbody rb;
     private Vector3 moveDir;
     private void Awake()
@@ -37,6 +36,7 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {     
         HandleInput();
+        UpdateAnimation();
     }
     private void FixedUpdate()
     {
@@ -44,7 +44,21 @@ public class PlayerMovement : MonoBehaviour
         UpdateCameraFOV();
     }
 
+    private void UpdateAnimation()
+    {
+        float moveAmount = moveDir.magnitude;
 
+        float value = 0f;
+
+        if (moveAmount > 0.1f)
+        {
+            value = Input.GetAxisRaw("Vertical") >= 0
+                ? 1f
+                : -1f;
+        }
+
+        animator.SetFloat("MoveSpeed", value, 0.1f, Time.deltaTime);
+    }
 
     private void HandleInput()
     {
