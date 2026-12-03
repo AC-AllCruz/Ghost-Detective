@@ -1109,11 +1109,11 @@ PrefabInstance:
       propertyPath: textInPage
       value: 'If you''re looking through the records,
 
-        
+
 
         be careful.
 
-        
+
 
         Getting
         it wrong may attract its attention.'
@@ -5450,7 +5450,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -388, y: -219}
+  m_AnchoredPosition: {x: -350, y: -219}
   m_SizeDelta: {x: 159.7309, y: 61.893707}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &626564418
@@ -7676,15 +7676,14 @@ PrefabInstance:
       propertyPath: textInPage
       value: 'Be careful.
 
-        
 
-        What shouldn''t be trusted often appears
-        truthful.
 
-        
+        What shouldn''t be trusted often appears truthful.
 
-        And sometimes the truth is the hardest thing
-        to believe.'
+
+
+        And
+        sometimes the truth is the hardest thing to believe.'
       objectReference: {fileID: 0}
     - target: {fileID: 681820521071438214, guid: af6841255d23d44488a0c27a14ce374f, type: 3}
       propertyPath: m_Name
@@ -10215,7 +10214,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -426, y: 212}
+  m_AnchoredPosition: {x: 400, y: 212}
   m_SizeDelta: {x: 376, y: 350}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1331838264
@@ -12473,26 +12472,25 @@ PrefabInstance:
       propertyPath: textInPage
       value: 'To whoever finds this,
 
-        
 
-        I don''t know what you''ve
-        seen.
 
-        
+        I don''t know what you''ve seen.
 
-        I don''t know what you''ve heard.
 
-        
 
-        But
-        no matter what happens,
+        I
+        don''t know what you''ve heard.
 
-        remember one thing.
 
-        
 
-        It
-        can''t stand sunlight.'
+        But no matter what happens,
+
+        remember
+        one thing.
+
+
+
+        It can''t stand sunlight.'
       objectReference: {fileID: 0}
     - target: {fileID: 681820521071438214, guid: af6841255d23d44488a0c27a14ce374f, type: 3}
       propertyPath: m_Name
