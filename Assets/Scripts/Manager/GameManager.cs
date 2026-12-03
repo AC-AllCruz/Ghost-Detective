@@ -87,12 +87,14 @@ public class GameManager : MonoBehaviour
             case GameState.GameOver:
                 Time.timeScale = 0f;
                 UIMamager.Instance.ShowGameover(true);
+                AudioManager.instance.PlayPlayerSfxSound(UIMamager.Instance.gameOver);
                 break;
             
-             case GameState.Win:
+            case GameState.Win:
                 Time.timeScale = 0f;
                 UIMamager.Instance.ShowWinUI(true);
                 break;
+
         }
     }
 

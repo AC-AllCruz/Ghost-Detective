@@ -10682,7 +10682,7 @@ Transform:
   m_GameObject: {fileID: 1022917078}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.7, y: -13.2, z: 0}
+  m_LocalPosition: {x: -4.7, y: -5.18, z: 0}
   m_LocalScale: {x: 7.9225, y: 7.9225, z: 7.9225}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16065,7 +16065,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9899721ecea873a4d9368e4dbeded322, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnvidaceInteract
-  evidenceData: {fileID: 11400000, guid: c6347c3d0084af446b173938d6d42dfa, type: 2}
+  evidenceData: {fileID: 11400000, guid: 73b6f7a5c1983c54781b01b68b743a5e, type: 2}
 --- !u!65 &1533988912
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18480,6 +18480,8 @@ MonoBehaviour:
   bgSlider: {fileID: 456732359}
   sfxSlider: {fileID: 1380645916}
   BGAudio: {fileID: 8300000, guid: 3629c6beb10fd5c43a015f65d90174a8, type: 3}
+  HuntingAudio: {fileID: 8300000, guid: 54f98da923507d84d8ad3680c9c9ddc0, type: 3}
+  gameOver: {fileID: 8300000, guid: 1f81f703d483a524fb1c392c388fda86, type: 3}
 --- !u!4 &1829906100
 Transform:
   m_ObjectHideFlags: 0
@@ -20613,6 +20615,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GhostManager
   ghostPrefab: {fileID: 8071676139310247216, guid: 52463435b4c667140a42d536ca3d32b1, type: 3}
+  bossGhostPrefab: {fileID: 4624476300176960552, guid: 9755dbf16f35db7449b54573957d6933, type: 3}
   spawnPoints:
   - {fileID: 1640583212}
   - {fileID: 2081828659}

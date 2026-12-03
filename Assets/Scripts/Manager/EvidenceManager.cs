@@ -34,7 +34,10 @@ public class EvidenceManager : MonoBehaviour
 
             // TODO
             // GhostManager.instance.StartHunt();
+
+
             UIMamager.Instance.ShowDialogue(evidence.evidenceData.wrongDialog, 5f);
+            GhostManager.instance.SpawnBossGhost();
         }
         InvatoryManager.instance.RemoveEvidence(evidence);
         InventoryUIManager.Instance.RefreshInventory();

@@ -29,7 +29,9 @@ public class UIMamager : MonoBehaviour
     [SerializeField] private Slider bgSlider;
     [SerializeField] private Slider sfxSlider;
 
-    [SerializeField] private AudioClip BGAudio;
+    public AudioClip BGAudio;
+    public AudioClip HuntingAudio;
+    public AudioClip gameOver;
     public void Awake()
     {
         if (Instance == null)

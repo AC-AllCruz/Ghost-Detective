@@ -8,6 +8,11 @@ enum GhostState
     chase,
     dead
 }
+enum  GhostType
+{
+    Normal,
+    Boss
+}
 
 public class GhostController : MonoBehaviour
 {
@@ -41,12 +46,16 @@ public class GhostController : MonoBehaviour
     [SerializeField] private AudioClip ghostDeathSFX;
     [SerializeField] private float groanRange = 8f;
     [SerializeField] private float groanInterval = 4f;
+
+    [Header("Boss type")]
+    [SerializeField] private GhostType ghostType;
+    [SerializeField] private float lifeTime = 30f;
     private float groanTimer;
 
     private bool isChasing;
     private bool isWaiting;
     private bool isSlow;
-    private bool isDead;
+
     private float UVTimer;
 
     private float lastUVHitTime;
@@ -78,9 +87,17 @@ public class GhostController : MonoBehaviour
 
         player = GameObject.FindGameObjectWithTag("Player").transform;
 
-        dissolveMat = renderMesh.material;
+        if(renderMesh != null) dissolveMat = renderMesh.material;
 
         ResetDissolve();
+
+        if (ghostType == GhostType.Boss)
+        {
+            currentState = GhostState.chase;
+            isChasing = true;
+
+            GhostManager.instance.StartCoroutine(GhostManager.instance.DestroyBoss(gameObject, lifeTime));
+        }
     }
     private void Update()
     {
@@ -122,10 +139,13 @@ public class GhostController : MonoBehaviour
                 break;
             case GhostState.chase:
                 HandleChase();
-                if (!PlayerInRange())
+                if(ghostType == GhostType.Normal)
                 {
-                    isChasing = false;
-                    currentState = GhostState.patrol;
+                    if (!PlayerInRange())
+                    {
+                        isChasing = false;
+                        currentState = GhostState.patrol;
+                    }                   
                 }
                 break;
         }
@@ -136,34 +156,6 @@ public class GhostController : MonoBehaviour
 
         HandleGroanAudio();
     }
-    #region Handle Move System
-    private void HandlePatrol()
-    {
-        if (isWaiting) return;
-
-        if (!agent.pathPending && agent.hasPath && agent.remainingDistance <= agent.stoppingDistance + 0.1f)
-        {
-            StartCoroutine(WaitAndMove());
-        }
-    }
-    private void HandleChase()
-    {
-        if (player != null)
-        {
-            agent.SetDestination(player.position);
-        }
-    }
-    IEnumerator WaitAndMove()
-    {
-        isWaiting = true;
-
-        yield return new WaitForSeconds(waitTime);
-
-        SetRandomDestination();
-
-        isWaiting = false;
-    }
-    #endregion
     private void SetRandomDestination()
     {
         if (agent == null || !agent.isOnNavMesh) return;
@@ -192,6 +184,36 @@ public class GhostController : MonoBehaviour
 
         return Vector3 .Distance(transform.position, player.position) <= detectRange;
     }
+
+    #region Handle Move System
+    private void HandlePatrol()
+    {
+        if (isWaiting) return;
+
+        if (!agent.pathPending && agent.hasPath && agent.remainingDistance <= agent.stoppingDistance + 0.1f)
+        {
+            StartCoroutine(WaitAndMove());
+        }
+    }
+    private void HandleChase()
+    {
+        if (player != null)
+        {
+            agent.SetDestination(player.position);
+        }
+    }
+    IEnumerator WaitAndMove()
+    {
+        isWaiting = true;
+
+        yield return new WaitForSeconds(waitTime);
+
+        SetRandomDestination();
+
+        isWaiting = false;
+    }
+    #endregion
+   
     #region UV system
     public void ApplyUV()
     {
@@ -205,12 +227,16 @@ public class GhostController : MonoBehaviour
 
         UVTimer += Time.deltaTime;
 
-        if(UVTimer >= uvKillTime)
+        if(ghostType == GhostType.Normal)
         {
-            Die();
-            var emission = particle.emission;
-            emission.enabled = false;
+            if (UVTimer >= uvKillTime)
+            {
+                Die();
+                var emission = particle.emission;
+                emission.enabled = false;
+            }
         }
+        
     }
     public void RemoveUV()
     {

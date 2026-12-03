@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class GhostManager : MonoBehaviour
 {
@@ -6,6 +8,8 @@ public class GhostManager : MonoBehaviour
 
 
     [SerializeField] private GhostController ghostPrefab;
+    [SerializeField] private GhostController bossGhostPrefab;
+
 
     [SerializeField] private Transform[] spawnPoints;
     [SerializeField] private float spawnInterval = 40;
@@ -15,6 +19,7 @@ public class GhostManager : MonoBehaviour
 
     [SerializeField] private int maxGhostCount = 5;
 
+    private Transform player;
     float timer;
     public void Awake()
     {
@@ -25,6 +30,10 @@ public class GhostManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
+    private void Start()
+    {
+        player = GameObject.FindGameObjectWithTag("Player").transform;
+    }
     private void Update()
     {
        // Debug.Log(timer);
@@ -38,6 +47,35 @@ public class GhostManager : MonoBehaviour
         }
     }
 
+
+    IEnumerator SpawnBossRountine()
+    {
+
+        yield return new WaitForSeconds(3f);
+        
+        AudioManager.instance.PlayBGSound(UIMamager.Instance.HuntingAudio);
+
+        Vector3 randomPos = player.position + Random.onUnitSphere * 6f;
+        randomPos.y = player.position.y;
+
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(randomPos, out hit, 10f,  NavMesh.AllAreas))
+        {
+            Instantiate( bossGhostPrefab, hit.position, Quaternion.identity);
+        }
+    }
+
+    public IEnumerator DestroyBoss(GameObject gameObject, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        AudioManager.instance.PlayBGSound(UIMamager.Instance.BGAudio);
+        if (gameObject != null) Destroy(gameObject);
+    }
+    public void SpawnBossGhost()
+    {
+        if (player == null) return;
+        StartCoroutine(SpawnBossRountine());
+    }
     private void TrySpawnGhost()
     {
         int currentGhostCount = GameObject.FindGameObjectsWithTag("Ghost").Length;

@@ -13181,6 +13181,8 @@ MonoBehaviour:
   bgSlider: {fileID: 1883059646}
   sfxSlider: {fileID: 216424266}
   BGAudio: {fileID: 8300000, guid: 3629c6beb10fd5c43a015f65d90174a8, type: 3}
+  HuntingAudio: {fileID: 8300000, guid: 54f98da923507d84d8ad3680c9c9ddc0, type: 3}
+  gameOver: {fileID: 8300000, guid: 1f81f703d483a524fb1c392c388fda86, type: 3}
 --- !u!4 &367648873
 Transform:
   m_ObjectHideFlags: 0
@@ -76254,6 +76256,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GhostManager
   ghostPrefab: {fileID: 8071676139310247216, guid: 52463435b4c667140a42d536ca3d32b1, type: 3}
+  bossGhostPrefab: {fileID: 4624476300176960552, guid: 9755dbf16f35db7449b54573957d6933, type: 3}
   spawnPoints:
   - {fileID: 2081828659}
   - {fileID: 178804240}
